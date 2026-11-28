@@ -172,8 +172,8 @@ B['Maze'] = { cat: 'garden', draw(h) {
 B['Patio in Maze'] = { cat: 'garden', draw(h) {
   sky(h, '#90b8d8', '#e4ece0'); clouds(h, 3, 10, 50);
   privet(h, '0,40 400,40 400,150 0,150', '#244a20'); leafy(h, 80, 0, 400, 40, 150, ['#3a6a30', '#1e3e1a']);
-  // the gap back west
-  h.add(`<rect x="0" y="96" width="34" height="80" fill="#6a9a4a"/>`);
+  // the gap back west, unless the hedge has closed in on all sides
+  if (!/hedged in on all sides/i.test(h.desc)) h.add(`<rect x="0" y="96" width="34" height="80" fill="#6a9a4a"/>`);
   // old stone patio, one flagstone missing
   h.add(`<polygon points="30,150 370,150 400,260 0,260" fill="#a8a090"/>`);
   for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const y0 = 150 + r * 27.5, y1 = y0 + 27.5, s0 = (y0 - 150) / 110, s1 = (y1 - 150) / 110; const x = (k, s) => 30 - 30 * s + k * (340 + 60 * s) / 6; const miss = r === 2 && c === 3; h.add(`<polygon points="${x(c, s0)},${y0} ${x(c + 1, s0)},${y0} ${x(c + 1, s1)},${y1} ${x(c, s1)},${y1}" fill="${miss ? '#0a0806' : ['#b8b0a0', '#a49c8c', '#aca494'][(r + c) % 3]}" stroke="#7a7466"/>`); }

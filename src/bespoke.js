@@ -234,6 +234,11 @@ B["Aunt Jemima's Lair"] = { cat: 'interior', draw(h) {
   // the wireless, if it has been pushed in here
   wireless(h, 150, 238, 58);
   h.glow(200, 40, 260, '#ffffff', .25);
+  // with the wireless playing in the airing cupboard (to the south, behind the viewer), its music drifts in from the front
+  if (/music drifts in from the airing cupboard/i.test(h.desc)) {
+    const notes = [[170, 250, 0], [188, 228, 1], [164, 206, 0], [196, 186, 1], [178, 166, 0]];
+    add(notes.map(([x, y, k], n) => `<g opacity="${(.7 - n * .1).toFixed(2)}" transform="rotate(${n % 2 ? 10 : -8} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="4.2" ry="3.2" fill="#f4ecd8" transform="rotate(-20 ${x} ${y})"/><line x1="${x + 3.8}" y1="${y}" x2="${x + 3.8}" y2="${y - 15}" stroke="#f4ecd8" stroke-width="1.4"/>${k ? `<path d="M${x + 3.8},${y - 15} q6,3 5,9" stroke="#f4ecd8" stroke-width="1.4" fill="none"/>` : ''}</g>`).join(''));
+  }
 } };
 
 B['Over the East Wing'] = { cat: 'attic', draw(h) {

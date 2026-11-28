@@ -12,13 +12,13 @@ Du brauchst deine eigene Spieldatei `curses.z5`. Sie ist nicht in diesem Reposit
 
 ## Aktuelle Version
 
-26-11-14-1822 – Funde der unabhängigen Prüfung behoben
+26-11-28-1905 – Ungesehene Beschreibungen geprüft: Patio, Lair-Musik
 
 ## Ältere Versionen
 
+- [26-11-14-1822](archiv/26-11-14-1822.html) – Funde der unabhängigen Prüfung behoben
 - [26-11-14-1808](archiv/26-11-14-1808.html) – Quellen im Repository, weniger Spieltext
 - [26-11-13-2115](archiv/26-11-13-2115.html) – Ebenen und Plätze in allen Bildern geprüft
-- [26-11-13-2106](archiv/26-11-13-2106.html) – Lair-Pflanzen vorn, saubere Statuszeile
 
 <!-- verlauf -->
 ## Entwicklungsverlauf
@@ -273,6 +273,12 @@ Ein eigener Agent ohne Kenntnis des bisherigen Verlaufs hat die Quellen geprüft
 - **Voller Browserspeicher:** Schlägt das automatische Speichern fehl, gibt es jetzt einen Hinweis.
 - **Schlauer Parser:** Verworfene Umformulierungen hinterlassen keine Spuren mehr, weder in der Undo-Liste noch bei Ausgabeströmen, Zufall oder Bildschirm.
 - Offen gelassen: Daten früher gespielter anderer Spiele bleiben im Speicher, und die Erkennung von Parser-Fehlern über Textmuster bleibt naturgemäß etwas unscharf.
+
+### 45. Alle ungesehenen Beschreibungen geprüft (28. November 2026)
+- Die 40 Beschreibungstexte, die auf dem Lösungsweg nie erscheinen, wurden alle durchgegangen. Jeder Zustand wurde im Spiel hergestellt oder per Teleport aufgesucht und mit „look“ geprüft. Gefunden wurden die Varianten mit Hilfe der rekonstruierten Quellen, die nur zum Nachprüfen dienen.
+- Die meisten waren schon richtig: Streichholzheftchen auf der dunklen Treppe, rußiger Stock im Kamin, Bohnenranke (normal und riesig), Apollonius im Büro des Bibliothekars, Stadion, Brunnen, Kirche und Kreuzgang, Ares-Statue, Liege in der Geisterwelt, dazu die Fälle aus Abschnitt 32. Die Dialogzeilen von Engel und Dämon verändern kein Bild.
+- Neu: Im Patio des Labyrinths verschwindet der Durchgang, wenn der Text sagt, man sei auf allen Seiten von Hecke umgeben.
+- Neu: Spielt das Radio im Wäscheschrank, wehen in Aunt Jemima's Lair Noten von vorn ins Bild. Der Wäscheschrank liegt im Süden, hinter dem Betrachter.
 
 ### Offen
 - Einzelne aus der Beschreibung zusammengesetzte Räume bei Bedarf von Hand nachzeichnen.

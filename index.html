@@ -373,7 +373,7 @@ body.demo #exitBar,body.demo #acBox{display:none!important}
   <div class="plate"><div class="frame" id="startPic"></div><div class="cap" id="startCap">Der Dachboden von Meldrew Hall</div></div>
   <div class="side">
     <div class="kicker">Ein Textadventure von Graham Nelson · 1993</div>
-    <h1>Curses<em>an illustrated interpreter</em></h1><div class="ver startVer" title="Version">26-11-14-1822</div>
+    <h1>Curses<em>an illustrated interpreter</em></h1><div class="ver startVer" title="Version">26-11-28-1905</div>
     <p class="tagline">Ein Dachboden, eine verlorene Karte von Paris und ein Familienfluch.</p>
     <div id="resumeCard" hidden>
       <div class="rpic" id="resumePic"></div>
@@ -414,7 +414,7 @@ body.demo #exitBar,body.demo #acBox{display:none!important}
 
 <section id="game" hidden>
   <header>
-    <div class="t">Curses <em>· an illustrated interpreter</em><span class="ver" title="Version">26-11-14-1822</span></div>
+    <div class="t">Curses <em>· an illustrated interpreter</em><span class="ver" title="Version">26-11-28-1905</span></div>
     <div id="tabs" class="grp"><button data-tab="text" class="sel">Text</button><button data-tab="tr" class="trTab">Übersetzung</button><button data-tab="world">Bild &amp; Karte</button></div>
     <div class="grp"><button id="trBtn" aria-pressed="false" title="Spieltext in einer eigenen Spalte übersetzen lassen">🌐 Übersetzung</button></div>
     <div class="grp ttsOnly"><button id="sayBtn" title="Letzte Antwort des Spiels vorlesen">🔊 Vorlesen</button></div>
@@ -2122,6 +2122,11 @@ B["Aunt Jemima's Lair"] = { cat: 'interior', draw(h) {
   // the wireless, if it has been pushed in here
   wireless(h, 150, 238, 58);
   h.glow(200, 40, 260, '#ffffff', .25);
+  // with the wireless playing in the airing cupboard (to the south, behind the viewer), its music drifts in from the front
+  if (/music drifts in from the airing cupboard/i.test(h.desc)) {
+    const notes = [[170, 250, 0], [188, 228, 1], [164, 206, 0], [196, 186, 1], [178, 166, 0]];
+    add(notes.map(([x, y, k], n) => `<g opacity="${(.7 - n * .1).toFixed(2)}" transform="rotate(${n % 2 ? 10 : -8} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="4.2" ry="3.2" fill="#f4ecd8" transform="rotate(-20 ${x} ${y})"/><line x1="${x + 3.8}" y1="${y}" x2="${x + 3.8}" y2="${y - 15}" stroke="#f4ecd8" stroke-width="1.4"/>${k ? `<path d="M${x + 3.8},${y - 15} q6,3 5,9" stroke="#f4ecd8" stroke-width="1.4" fill="none"/>` : ''}</g>`).join(''));
+  }
 } };
 
 B['Over the East Wing'] = { cat: 'attic', draw(h) {
@@ -3289,8 +3294,8 @@ B['Maze'] = { cat: 'garden', draw(h) {
 B['Patio in Maze'] = { cat: 'garden', draw(h) {
   sky(h, '#90b8d8', '#e4ece0'); clouds(h, 3, 10, 50);
   privet(h, '0,40 400,40 400,150 0,150', '#244a20'); leafy(h, 80, 0, 400, 40, 150, ['#3a6a30', '#1e3e1a']);
-  // the gap back west
-  h.add(`<rect x="0" y="96" width="34" height="80" fill="#6a9a4a"/>`);
+  // the gap back west, unless the hedge has closed in on all sides
+  if (!/hedged in on all sides/i.test(h.desc)) h.add(`<rect x="0" y="96" width="34" height="80" fill="#6a9a4a"/>`);
   // old stone patio, one flagstone missing
   h.add(`<polygon points="30,150 370,150 400,260 0,260" fill="#a8a090"/>`);
   for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const y0 = 150 + r * 27.5, y1 = y0 + 27.5, s0 = (y0 - 150) / 110, s1 = (y1 - 150) / 110; const x = (k, s) => 30 - 30 * s + k * (340 + 60 * s) / 6; const miss = r === 2 && c === 3; h.add(`<polygon points="${x(c, s0)},${y0} ${x(c + 1, s0)},${y0} ${x(c + 1, s1)},${y1} ${x(c, s1)},${y1}" fill="${miss ? '#0a0806' : ['#b8b0a0', '#a49c8c', '#aca494'][(r + c) % 3]}" stroke="#7a7466"/>`); }
