@@ -127,7 +127,7 @@ const EN = {
   'Die Karte zeichnet sich, sobald du dich bewegst.': 'The map draws itself as you move.', 'Du trägst nichts bei dir.': 'You are carrying nothing.', 'geschlossen': 'closed', 'zuletzt gesehen': 'last seen',
   ' (zuletzt gesehen, als der Behälter offen war)': ' (last seen when the container was open)', 'Tab übernimmt': 'Tab accepts', 'Punkt': 'point', 'Punkte': 'points', 'Notizen zu anderen Räumen': 'Notes on other rooms',
   'Bekannte Wege:': 'Known exits:', 'nach': 'to', 'in Eingabe übernehmen': 'put in the input line', '↑ hoch': '↑ up', '↓ runter': '↓ down', 'rein': 'in', 'raus': 'out', 'O': 'E', 'NO': 'NE', 'SO': 'SE',
-  'Haus': 'House', 'Dunkel': 'Dark', 'Natur': 'Nature', 'Wasser': 'Water', 'Sakral': 'Sacred', 'Antike': 'Antiquity', 'Traum': 'Dream', 'Stadt': 'City', 'Dunkelheit': 'Darkness', '… stockfinster …': '… pitch dark …',
+  'Haus': 'House', 'Dunkel': 'Dark', 'Natur': 'Nature', 'Wasser': 'Water', 'Sakral': 'Sacred', 'Antike': 'Antiquity', 'Traum': 'Dream', 'Stadt': 'City', 'Nebelstadt': 'City in fog', 'Dunkelheit': 'Darkness', '… stockfinster …': '… pitch dark …',
   'Platz': 'Slot', '(alt)': '(old)', 'Spielstand „': 'Save “', '“': '”', 'Das Spiel hat das nicht verstanden.': 'The game did not understand that.'
 };
 let lang = 'de';

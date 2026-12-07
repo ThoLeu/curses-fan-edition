@@ -7,9 +7,11 @@
 const LYD = [0, 2, 4, 6, 7, 9, 11], ION = [0, 2, 4, 5, 7, 9, 11], MIX = [0, 2, 4, 5, 7, 9, 10], DOR = [0, 2, 3, 5, 7, 9, 10], AEO = [0, 2, 3, 5, 7, 8, 10], PHR = [0, 1, 3, 5, 7, 8, 10], WT = [0, 2, 4, 6, 8, 10];
 // voices: musicbox, harp, flute, choir, glass, bowl, celesta, strings, bell, piano
 const MOODS = {
-  attic:     { label: 'Dachboden', root: 50, scale: LYD, beat: 1.5, pad: .045, padCut: 1100, drone: .03, voices: { musicbox: 1, celesta: .6, bowl: .3 }, rate: .55, air: 'dust' },
-  home:      { label: 'Haus', root: 48, scale: ION, beat: 1.4, pad: .045, padCut: 1200, drone: .028, voices: { piano: 1, musicbox: .5, celesta: .4 }, rate: .5 },
-  cosy:      { label: 'Gemütlich', root: 53, scale: MIX, beat: 1.2, pad: .055, padCut: 1500, drone: .022, voices: { harp: 1, flute: .6, musicbox: .4 }, rate: .6 },
+  // the house: quieter, a little sad and a little odd, like an old music box found in a trunk.
+  // house: 1 adds the worn sound (slow wow of an old mechanism, an occasional wrong note, a dry bassoon)
+  attic:     { label: 'Dachboden', root: 50, scale: DOR, beat: 1.7, pad: .036, padCut: 950, drone: .026, voices: { musicbox: 1, celesta: .35, bassoon: .3, bowl: .2 }, rate: .45, air: 'dust', house: 1 },
+  home:      { label: 'Haus', root: 48, scale: AEO, beat: 1.6, pad: .036, padCut: 1050, drone: .024, voices: { piano: 1, musicbox: .5, bassoon: .3, celesta: .25 }, rate: .42, house: 1 },
+  cosy:      { label: 'Gemütlich', root: 53, scale: MIX, beat: 1.4, pad: .042, padCut: 1300, drone: .02, voices: { harp: .8, musicbox: .6, flute: .4, bassoon: .35 }, rate: .5, house: 1 },
   heights:   { label: 'Höhe', root: 55, scale: LYD, beat: 1.8, pad: .06, padCut: 1800, drone: .025, voices: { glass: .8, flute: .7, celesta: .5 }, rate: .45, air: 'wind' },
   chill:     { label: 'Kälte', root: 49, scale: DOR, beat: 2.0, pad: .045, padCut: 900, drone: .03, voices: { glass: 1, bowl: .6 }, rate: .4, air: 'wind' },
   cellar:    { label: 'Gewölbe', root: 43, scale: DOR, beat: 1.9, pad: .04, padCut: 700, drone: .045, voices: { bowl: 1, strings: .7, bell: .3 }, rate: .4, air: 'drip' },
@@ -20,6 +22,8 @@ const MOODS = {
   village:   { label: 'Dorf', root: 53, scale: MIX, beat: 1.4, pad: .04, padCut: 1500, drone: .02, voices: { harp: .8, flute: .8, bell: .4 }, rate: .5, air: 'birds' },
   ancient:   { label: 'Antike', root: 50, scale: DOR, beat: 1.6, pad: .045, padCut: 1300, drone: .035, voices: { harp: 1, flute: .7, bowl: .3 }, rate: .55 },
   sea:       { label: 'Meer', root: 47, scale: LYD, beat: 2.1, pad: .05, padCut: 1200, drone: .03, voices: { glass: .6, harp: .5, choir: .4 }, rate: .4, air: 'waves' },
+  // Unreal City: a dream of a city in brown fog: an old, out-of-tune piano far away, a clock striking somewhere, low strings
+  unreal:    { label: 'Nebelstadt', root: 45, scale: PHR, beat: 2.1, pad: .04, padCut: 800, drone: .036, voices: { oldpiano: 1, clock: .35, strings: .45 }, rate: .4, air: 'fog', wow: 1 },
   city:      { label: 'Stadt', root: 46, scale: AEO, beat: 1.5, pad: .042, padCut: 1000, drone: .03, voices: { piano: 1, strings: .5, bell: .2 }, rate: .45, air: 'rain' },
   otherworld:{ label: 'Anderswelt', root: 51, scale: WT, beat: 2.2, pad: .05, padCut: 1600, drone: .032, voices: { glass: 1, celesta: .8, choir: .4 }, rate: .5 },
   shadow:    { label: 'Schatten', root: 41, scale: PHR, beat: 2.2, pad: .04, padCut: 650, drone: .05, voices: { strings: 1, bowl: .7 }, rate: .3, air: 'wind' },
@@ -33,7 +37,7 @@ const ROOMS = {
   'Infinity Symbol': 'arcane', 'Dark Shaft': 'cellar', 'Cellar West': 'arcane', 'The Octagon': 'arcane', 'Hall of Exhibits': 'arcane', 'Museum Foyer': 'city', 'Revolving Door': 'city',
   'Stone Cross': 'village', 'Parish Church': 'sacred', 'Bell Tower': 'sacred', 'West Side Chapel': 'sacred', 'East Side Chapel': 'sacred', 'Crypt': 'shadow', 'Oubliette': 'shadow',
   'Maze': 'maze', 'Patio in Maze': 'maze', 'Maze Foundations': 'maze', 'Folly': 'heights', 'Up the Plane Tree': 'heights', 'Up the Beanstalk': 'heights', 'Viewpoint Ledge': 'heights',
-  'Unreal City': 'city', 'Consulting Room': 'otherworld', 'Chatelet-les-Halles': 'city', 'Near Ring Road': 'city', 'Ruined Castle Cafe': 'city',
+  'Unreal City': 'unreal', 'Consulting Room': 'otherworld', 'Chatelet-les-Halles': 'city', 'Near Ring Road': 'city', 'Ruined Castle Cafe': 'city',
   'Sea Shore': 'sea', 'Cliffs': 'sea', 'Clifftop Walk': 'sea', 'Lighthouse': 'sea', 'Island of Pharos': 'sea', 'Aboard Ship': 'sea', 'Up the Mast': 'otherworld', 'Prow of the Lady Magdalena': 'sea', 'Stern': 'sea', 'On board the Phlebas': 'sea', 'Down by River': 'sea',
   'Necropolis': 'shadow', 'The Spirit World': 'shadow', 'Hellish Place': 'shadow', 'Heavenly Place': 'heaven', 'Temple of Zeus': 'sacred', 'Inner Sanctum': 'sacred', 'Cave Mouth': 'arcane',
   'Universe Maintenance Room': 'otherworld', 'Inside the Orb': 'otherworld', 'Shrine of the Bear': 'ancient', 'Rough Tent': 'ancient', 'Coven Cell': 'arcane', 'Wall of Thorns': 'shadow', 'Murky Cave': 'cellar'
@@ -269,10 +273,14 @@ class Music {
     if (old) { old.bus.gain.setTargetAtTime(0, ctx.currentTime, 2.2); clearInterval(old.timer); setTimeout(() => { try { old.stopAll(); old.bus.disconnect(); } catch (e) {} }, 11000); }
     const m = this.variant(name, seed || name);
     const bus = ctx.createGain(); bus.gain.value = 0;
+    // the house plays a little lower than the dream worlds
+    const level = m.house ? .72 : 1;
     const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 4000; tone.Q.value = .2;
     bus.connect(tone); tone.connect(this.master); tone.connect(this.reverb);
-    bus.gain.setTargetAtTime(1, ctx.currentTime + .4, 2.4);
+    bus.gain.setTargetAtTime(level, ctx.currentTime + .4, 2.4);
     const p = { m, bus, tone, nodes: [], nextBar: ctx.currentTime + .6, bar: 0, stopAll() { this.nodes.forEach(n => { try { n.stop(); } catch (e) {} }); } };
+    // wow: the pitch of the plucked voices sways slowly, like an old spring-driven mechanism or a worn record
+    if (m.house || m.wow) { const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .33 + m.rnd() * .2; lg.gain.value = m.house ? 9 : 14; lfo.connect(lg); lfo.start(); p.nodes.push(lfo); p.wow = lg; }
     this.current = p;
     this.startDrone(p);
     if (m.air) this.startAir(p, m.air);
@@ -298,7 +306,7 @@ class Music {
   startAir(p, kind) {
     const ctx = this.ctx, t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true;
     const f = ctx.createBiquadFilter(), gg = ctx.createGain();
-    const cfg = { wind: ['bandpass', 520, 1.2, .03], waves: ['lowpass', 650, .4, .06], rain: ['highpass', 2400, .3, .025], dust: ['bandpass', 1800, .8, .008], drip: ['lowpass', 300, .5, .012], birds: ['bandpass', 3000, 1, .006] }[kind] || ['lowpass', 400, .5, .01];
+    const cfg = { wind: ['bandpass', 520, 1.2, .03], waves: ['lowpass', 650, .4, .06], rain: ['highpass', 2400, .3, .025], dust: ['bandpass', 1800, .8, .008], drip: ['lowpass', 300, .5, .012], fog: ['lowpass', 260, .6, .035], birds: ['bandpass', 3000, 1, .006] }[kind] || ['lowpass', 400, .5, .01];
     f.type = cfg[0]; f.frequency.value = cfg[1]; f.Q.value = cfg[2]; gg.gain.value = cfg[3];
     const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = kind === 'waves' ? .08 : .04; lg.gain.value = kind === 'waves' ? cfg[3] * .8 : cfg[1] * .3;
     l.connect(lg); lg.connect(kind === 'waves' ? gg.gain : f.frequency);
@@ -342,12 +350,12 @@ class Music {
     }
   }
   pick(p) { const w = p.m.voices; let tot = 0; for (const k in w) tot += w[k]; let r = p.m.rnd() * tot; for (const k in w) { r -= w[k]; if (r <= 0) return k; } return Object.keys(w)[0]; }
-  pluck(t, f, vol, dur, partials, dest, bright) {
-    const ctx = this.ctx, gn = ctx.createGain(), lp = ctx.createBiquadFilter();
+  pluck(t, f, vol, dur, partials, dest, bright, detune) {
+    const ctx = this.ctx, gn = ctx.createGain(), lp = ctx.createBiquadFilter(), wow = this.current && this.current.bus === dest ? this.current.wow : null;
     lp.type = 'lowpass'; lp.frequency.setValueAtTime(bright || 3500, t); lp.frequency.exponentialRampToValueAtTime(600, t + dur * .8);
     gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(vol, t + .008); gn.gain.exponentialRampToValueAtTime(.0001, t + dur);
     lp.connect(gn); gn.connect(dest); gn.connect(this.echoIn);
-    for (const [mul, v] of partials) { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * mul; og.gain.value = v; o.connect(og); og.connect(lp); o.start(t); o.stop(t + dur + .05); }
+    for (const [mul, v] of partials) { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * mul; if (detune) o.detune.value = detune; if (wow) wow.connect(o.detune); og.gain.value = v; o.connect(og); og.connect(lp); o.start(t); o.stop(t + dur + .05); }
   }
   voice(p, t, kind) {
     const ctx = this.ctx, m = p.m, bus = p.bus;
@@ -355,7 +363,13 @@ class Music {
     const deg = () => Math.floor(m.rnd() * 9);
     if (kind === 'musicbox') {
       // a few notes of a music box, slightly out of reach
-      let d = deg(); for (let i = 0; i < 3 + Math.floor(m.rnd() * 3); i++) { this.pluck(t + i * m.beat * .5, mtof(this.note(m, d, 1)), .03, 2.2, [[1, 1], [4.01, .25], [8.3, .06]], bus, 6000); d += [1, 2, -1, 3, -2][Math.floor(m.rnd() * 5)]; }
+      let d = deg(); const slip = m.house && m.rnd() < .3 ? 1 + Math.floor(m.rnd() * 3) : -1;
+      for (let i = 0; i < 3 + Math.floor(m.rnd() * 3); i++) {
+        // in the house the comb is a little worn: now and then a note comes out a semitone flat, and the next one hesitates
+        const tt = t + i * m.beat * .5 + (i === slip + 1 ? m.beat * .22 : 0);
+        this.pluck(tt, mtof(this.note(m, d, 1) - (i === slip ? 1 : 0)), m.house ? .026 : .03, 2.2, [[1, 1], [4.01, .25], [8.3, .06]], bus, m.house ? 4800 : 6000);
+        d += [1, 2, -1, 3, -2][Math.floor(m.rnd() * 5)];
+      }
     } else if (kind === 'celesta') {
       this.pluck(t, mtof(this.note(m, deg() + 2, 2)), .022, 3, [[1, 1], [3, .2], [6.2, .05]], bus, 7000);
     } else if (kind === 'harp') {
@@ -399,6 +413,30 @@ class Music {
       for (const det of [-7, 0, 6]) { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det; o.connect(lp); o.start(t); o.stop(t + len + .1); }
     } else if (kind === 'bird') {
       for (let i = 0; i < 2 + Math.floor(m.rnd() * 4); i++) { const tt = t + i * .13, o = ctx.createOscillator(), gn = ctx.createGain(), f = 2600 + m.rnd() * 1800; o.frequency.setValueAtTime(f, tt); o.frequency.exponentialRampToValueAtTime(f * (1.2 + m.rnd() * .4), tt + .08); gn.gain.setValueAtTime(0, tt); gn.gain.linearRampToValueAtTime(.006, tt + .01); gn.gain.exponentialRampToValueAtTime(.0001, tt + .1); o.connect(gn); gn.connect(bus); o.start(tt); o.stop(tt + .12); }
+    } else if (kind === 'bassoon') {
+      // a dry little figure low down, two or three short reedy notes: the house clearing its throat
+      const d0 = Math.floor(m.rnd() * 4), steps = [[0, -1], [0, 2, 1], [4, 0], [0, 0, -3]][Math.floor(m.rnd() * 4)];
+      steps.forEach((st, i) => {
+        const tt = t + i * m.beat * .38, f = mtof(this.note(m, d0 + st, -1)), o = ctx.createOscillator(), bp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), gn = ctx.createGain(), len = m.beat * (i === steps.length - 1 ? .5 : .24);
+        o.type = 'square'; o.frequency.value = f; if (p.wow) p.wow.connect(o.detune);
+        bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = 1.4; lp.type = 'lowpass'; lp.frequency.value = 1100;
+        gn.gain.setValueAtTime(0, tt); gn.gain.linearRampToValueAtTime(.024, tt + .03); gn.gain.setValueAtTime(.022, tt + len * .6); gn.gain.linearRampToValueAtTime(.0001, tt + len);
+        o.connect(bp); bp.connect(lp); lp.connect(gn); gn.connect(bus); o.start(tt); o.stop(tt + len + .05);
+      });
+    } else if (kind === 'oldpiano') {
+      // an upright piano in another flat: each note on two strings that no longer agree, played slowly and far away
+      let d = deg(); const n = 2 + Math.floor(m.rnd() * 3);
+      for (let i = 0; i < n; i++) {
+        const tt = t + i * m.beat * (.7 + m.rnd() * .5), f = mtof(this.note(m, d, 0));
+        this.pluck(tt, f, .028, 4.5, [[1, 1], [2, .3], [3.01, .08]], bus, 1600, -11);
+        this.pluck(tt + .004, f, .022, 4.5, [[1, 1], [2, .25]], bus, 1600, 13);
+        if (i === 0 && m.rnd() < .6) this.pluck(tt, mtof(this.note(m, d - 7, 0)), .02, 5, [[1, 1], [2, .2]], bus, 900, 6);
+        d += [-1, -2, 1, -1, 2][Math.floor(m.rnd() * 5)];
+      }
+    } else if (kind === 'clock') {
+      // a clock striking somewhere across the fog: a few dull strokes, the last one longer
+      const f = mtof(this.note(m, 0, -1)), n = 2 + Math.floor(m.rnd() * 3);
+      for (let i = 0; i < n; i++) this.pluck(t + i * 1.6, f, i === n - 1 ? .03 : .022, i === n - 1 ? 8 : 4, [[1, 1], [2.4, .4], [4.1, .15], [6.3, .05]], bus, 1400);
     } else if (kind === 'drip') {
       const o = ctx.createOscillator(), gn = ctx.createGain(), f = 900 + m.rnd() * 900; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.6, t + .05); gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(.02, t + .003); gn.gain.exponentialRampToValueAtTime(.0001, t + .12); o.connect(gn); gn.connect(bus); gn.connect(this.echoIn); o.start(t); o.stop(t + .15);
     }

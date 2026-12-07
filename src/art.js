@@ -391,12 +391,66 @@ function scene(name, desc, catOverride, state) {
     if (faint) defs.push(`<filter id="${id}zu" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="saturate" values="0"/><feGaussianBlur stdDeviation="1.8"/></filter>`);
     els.length = 0; els.push(body);
   }
+  // the common hand: ink and watercolour on paper, in the palette of the world the room belongs to
+  const wash = washFor(name, c, catOverride);
+  const body = wash ? `<g filter="url(#${id}wc)"><g transform="translate(${W / 2} ${H / 2}) scale(1.025) translate(${-W / 2} ${-H / 2})">${els.join('')}</g></g>` + paper(id, W, H, wash, defs) : els.join('') + `<rect width="${W}" height="${H}" filter="url(#${id}gr)" opacity=".35"/>`;
+  if (wash) defs.push(washFilter(id, W, H, wash, hash(name || '')));
   return {
     cat: c, mood: MOOD[c] || 'house',
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>${defs.join('')}</defs>${els.join('')}<rect width="${W}" height="${H}" filter="url(#${id}gr)" opacity=".35"/><rect width="${W}" height="${H}" fill="${vig}"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>${defs.join('')}</defs>${body}<rect width="${W}" height="${H}" fill="${vig}" opacity="${wash ? wash.vignette : 1}"/></svg>`,
     bespoke: !!bespoke
   };
   }
+}
+
+// ---------- the common hand ----------
+// Every picture passes through one watercolour treatment: lines that wobble a little as if drawn by hand,
+// colours pulled towards the palette of the world the room belongs to, pigment that pools at the edges of
+// each wash, and paper grain on top. The house and its garden share a muted palette of sepia, ochre,
+// bottle green and old rose; each dream world gets its own, so that one feels the change of place.
+// ramp: the palette from deepest shadow to paper white; keep: how much of the drawing's own colour stays;
+// sat: saturation of that kept colour; edge: pigment pooling at the edges; wob: wobble of the lines in px
+const WASH = {
+  house:  { ramp: ['#22170f', '#5b4128', '#9a7446', '#cfae78', '#f1e4c6'], keep: .55, sat: .66, edge: .45, wob: 1.6, grain: .3, blot: .14, vignette: .55, paper: '#efe2c4' },
+  unreal: { ramp: ['#141922', '#2d3441', '#5c5750', '#9c8260', '#e4c891'], keep: .32, sat: .5, edge: .5, wob: 2, grain: .3, blot: .2, vignette: .7, paper: '#d8ccb4' }
+};
+// which world a room belongs to; for now only the three rooms of the first try-out
+const WORLD_ROOMS = { 'Attic': 'house', "Aunt Jemima's Lair": 'house', 'Unreal City': 'unreal' };
+function washFor(name, cat, catOverride) {
+  if (catOverride === 'darkness' || cat === 'darkness') return null;
+  if (root.ZArtWash === false) return null;
+  const w = WORLD_ROOMS[name];
+  return w ? WASH[w] : null;
+}
+function rampTable(ramp, ch) { return ramp.map(c => (parseInt(c.slice(1 + ch * 2, 3 + ch * 2), 16) / 255).toFixed(3)).join(' '); }
+function washFilter(id, W, H, w, seed) {
+  const k = w.keep, lum = '.30 .59 .11 0 0';
+  return `<filter id="${id}wc" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}" color-interpolation-filters="sRGB">` +
+    // hand-drawn wobble of every contour
+    `<feTurbulence type="fractalNoise" baseFrequency=".03 .045" numOctaves="2" seed="${seed % 97}" result="wn"/>` +
+    `<feDisplacementMap in="SourceGraphic" in2="wn" scale="${w.wob * 2}" xChannelSelector="R" yChannelSelector="G" result="wob"/>` +
+    `<feGaussianBlur in="wob" stdDeviation=".55" result="soft"/>` +
+    // colour: the palette ramp by brightness, mixed with the drawing's own, muted colour
+    `<feColorMatrix in="soft" type="matrix" values="${lum} ${lum} ${lum} 0 0 0 1 0" result="L"/>` +
+    `<feComponentTransfer in="L" result="tone"><feFuncR type="table" tableValues="${rampTable(w.ramp, 0)}"/><feFuncG type="table" tableValues="${rampTable(w.ramp, 1)}"/><feFuncB type="table" tableValues="${rampTable(w.ramp, 2)}"/></feComponentTransfer>` +
+    `<feColorMatrix in="soft" type="saturate" values="${w.sat}" result="muted"/>` +
+    `<feComposite in="muted" in2="tone" operator="arithmetic" k2="${k}" k3="${(1 - k).toFixed(2)}" result="col"/>` +
+    // pigment pools at the edges of each wash: a gentle unsharp mask
+    `<feGaussianBlur in="col" stdDeviation="2.2" edgeMode="duplicate" result="cb"/>` +
+    `<feComposite in="col" in2="cb" operator="arithmetic" k2="${1 + w.edge}" k3="${-w.edge}" result="edged"/>` +
+    // blotches: the wash is never quite even
+    `<feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="3" seed="${(seed >> 8) % 89}" result="bn"/>` +
+    `<feColorMatrix in="bn" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${-w.blot * 3} 0 0 0 ${w.blot * 1.5}" result="blot"/>` +
+    `<feBlend in="edged" in2="blot" mode="multiply" result="out"/>` +
+    `</filter>`;
+}
+// paper grain over the whole picture
+function paper(id, W, H, w, defs) {
+  defs.push(`<filter id="${id}pp" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">` +
+    `<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="7" result="n"/>` +
+    `<feDiffuseLighting in="n" surfaceScale="1.1" lighting-color="${w.paper}" result="lit"><feDistantLight azimuth="45" elevation="58"/></feDiffuseLighting>` +
+    `<feColorMatrix in="lit" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1"/></filter>`);
+  return `<rect width="${W}" height="${H}" filter="url(#${id}pp)" style="mix-blend-mode:multiply" opacity="${w.grain}"/>`;
 }
 
 // Props drawn on top of the generic scenes, taken from what the room description mentions.
