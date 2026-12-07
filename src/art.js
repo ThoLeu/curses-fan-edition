@@ -67,7 +67,7 @@ function makeState(s) {
 }
 
 let uid = 0;
-function scene(name, desc, catOverride, state) {
+function scene(name, desc, catOverride, state, region) {
   const cat = catOverride || classify(name, desc);
   const r = rngFrom(hash(name || 'x'));
   const id = 's' + (++uid);
@@ -391,12 +391,83 @@ function scene(name, desc, catOverride, state) {
     if (faint) defs.push(`<filter id="${id}zu" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="saturate" values="0"/><feGaussianBlur stdDeviation="1.8"/></filter>`);
     els.length = 0; els.push(body);
   }
+  // the common hand: ink and watercolour on paper, in the palette of the world the room belongs to
+  const wash = washFor(name, c, catOverride, region);
+  const body = wash ? `<g filter="url(#${id}wc)"><g transform="translate(${W / 2} ${H / 2}) scale(1.025) translate(${-W / 2} ${-H / 2})">${els.join('')}</g></g>` + paper(id, W, H, wash, defs) : els.join('') + `<rect width="${W}" height="${H}" filter="url(#${id}gr)" opacity=".35"/>`;
+  if (wash) defs.push(washFilter(id, W, H, wash, hash(name || '')));
   return {
     cat: c, mood: MOOD[c] || 'house',
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>${defs.join('')}</defs>${els.join('')}<rect width="${W}" height="${H}" filter="url(#${id}gr)" opacity=".35"/><rect width="${W}" height="${H}" fill="${vig}"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>${defs.join('')}</defs>${body}<rect width="${W}" height="${H}" fill="${vig}" opacity="${wash ? wash.vignette : 1}"/></svg>`,
     bespoke: !!bespoke
   };
   }
+}
+
+// ---------- the common hand ----------
+// Every picture passes through one watercolour treatment: lines that wobble a little as if drawn by hand,
+// colours pulled towards the palette of the world the room belongs to, pigment that pools at the edges of
+// each wash, and paper grain on top. The house and its garden share a muted palette of sepia, ochre,
+// bottle green and old rose; each dream world gets its own, so that one feels the change of place.
+// ramp: the palette from deepest shadow to paper white; keep: how much of the drawing's own colour stays;
+// sat: saturation of that kept colour; edge: pigment pooling at the edges; wob: wobble of the lines in px
+const WASH = {
+  house:  { ramp: ['#22170f', '#5b4128', '#9a7446', '#cfae78', '#f1e4c6'], keep: .55, sat: .66, edge: .45, wob: 1.6, grain: .3, blot: .14, vignette: .55, paper: '#efe2c4' },
+  unreal: { ramp: ['#141922', '#2d3441', '#5c5750', '#9c8260', '#e4c891'], keep: .32, sat: .5, edge: .5, wob: 2, grain: .3, blot: .2, vignette: .7, paper: '#d8ccb4' },
+  // the dream worlds: warmer, stronger, or stranger than the house
+  antique: { ramp: ['#2a140c', '#6e3420', '#b8743e', '#e2b878', '#f7ead0'], keep: .62, sat: .9, edge: .5, wob: 1.8, grain: .3, blot: .16, vignette: .5, paper: '#f3e4c4' },
+  egypt:   { ramp: ['#1e140a', '#5a3a18', '#b08038', '#e3c27a', '#f8ecc8'], keep: .6, sat: .9, edge: .5, wob: 1.8, grain: .32, blot: .16, vignette: .55, paper: '#f2e2bc' },
+  sea:     { ramp: ['#0a1620', '#1d3a4c', '#3f6f7c', '#9cb8b0', '#eef0e0'], keep: .5, sat: .8, edge: .5, wob: 2, grain: .28, blot: .2, vignette: .55, paper: '#e6e8dc' },
+  druid:   { ramp: ['#141a0e', '#34402a', '#6b6a3e', '#b0a06a', '#ece0bc'], keep: .52, sat: .75, edge: .5, wob: 1.9, grain: .32, blot: .18, vignette: .6, paper: '#e8dcbc' },
+  cave:    { ramp: ['#0e1012', '#2a2e30', '#545a58', '#948f80', '#dcd4c0'], keep: .45, sat: .6, edge: .55, wob: 1.9, grain: .32, blot: .18, vignette: .65, paper: '#d8d0bc' },
+  dream:   { ramp: ['#140c22', '#3a2450', '#7a4a7e', '#d08ea0', '#f8e4d0'], keep: .58, sat: 1, edge: .45, wob: 2.4, grain: .26, blot: .22, vignette: .5, paper: '#f2e0d4' }
+};
+// which world a room belongs to: from the kind of picture, corrected by the region the game names
+// and by a few rooms whose picture kind says something else than the world they lie in
+const WORLD_BY_CAT = { attic: 'house', interior: 'house', cellar: 'house', heights: 'house', garden: 'house', church: 'house', city: 'unreal', classical: 'antique', egypt: 'egypt', water: 'sea', camp: 'druid', cave: 'cave', otherworld: 'dream' };
+const WORLD_ROOMS = { 'Museum Foyer': 'house', 'Revolving Door': 'house', 'Consulting Room': 'unreal' };
+function worldFor(name, cat, region) {
+  if (WORLD_ROOMS[name]) return WORLD_ROOMS[name];
+  const w = WORLD_BY_CAT[cat] || 'house';
+  // inside Meldrew Hall everything but a vision is the house
+  if (region && /Meldrew Hall/i.test(region) && w !== 'dream') return 'house';
+  return w;
+}
+// ZArtWash === false: the older, flat pictures (a choice in the settings)
+function washFor(name, cat, catOverride, region) {
+  if (catOverride === 'darkness' || cat === 'darkness') return null;
+  if (root.ZArtWash === undefined) { try { root.ZArtWash = (JSON.parse(root.localStorage.getItem('zp:prefs') || '{}').artStyle !== 'flat'); } catch (e) { root.ZArtWash = true; } }
+  if (root.ZArtWash === false) return null;
+  return WASH[worldFor(name, cat, region)] || WASH.house;
+}
+function rampTable(ramp, ch) { return ramp.map(c => (parseInt(c.slice(1 + ch * 2, 3 + ch * 2), 16) / 255).toFixed(3)).join(' '); }
+function washFilter(id, W, H, w, seed) {
+  const k = w.keep, lum = '.30 .59 .11 0 0';
+  return `<filter id="${id}wc" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}" color-interpolation-filters="sRGB">` +
+    // hand-drawn wobble of every contour
+    `<feTurbulence type="fractalNoise" baseFrequency=".03 .045" numOctaves="2" seed="${seed % 97}" result="wn"/>` +
+    `<feDisplacementMap in="SourceGraphic" in2="wn" scale="${w.wob * 2}" xChannelSelector="R" yChannelSelector="G" result="wob"/>` +
+    `<feGaussianBlur in="wob" stdDeviation=".55" result="soft"/>` +
+    // colour: the palette ramp by brightness, mixed with the drawing's own, muted colour
+    `<feColorMatrix in="soft" type="matrix" values="${lum} ${lum} ${lum} 0 0 0 1 0" result="L"/>` +
+    `<feComponentTransfer in="L" result="tone"><feFuncR type="table" tableValues="${rampTable(w.ramp, 0)}"/><feFuncG type="table" tableValues="${rampTable(w.ramp, 1)}"/><feFuncB type="table" tableValues="${rampTable(w.ramp, 2)}"/></feComponentTransfer>` +
+    `<feColorMatrix in="soft" type="saturate" values="${w.sat}" result="muted"/>` +
+    `<feComposite in="muted" in2="tone" operator="arithmetic" k2="${k}" k3="${(1 - k).toFixed(2)}" result="col"/>` +
+    // pigment pools at the edges of each wash: a gentle unsharp mask
+    `<feGaussianBlur in="col" stdDeviation="2.2" edgeMode="duplicate" result="cb"/>` +
+    `<feComposite in="col" in2="cb" operator="arithmetic" k2="${1 + w.edge}" k3="${-w.edge}" result="edged"/>` +
+    // blotches: the wash is never quite even
+    `<feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="3" seed="${(seed >> 8) % 89}" result="bn"/>` +
+    `<feColorMatrix in="bn" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${-w.blot * 3} 0 0 0 ${w.blot * 1.5}" result="blot"/>` +
+    `<feBlend in="edged" in2="blot" mode="multiply" result="out"/>` +
+    `</filter>`;
+}
+// paper grain over the whole picture
+function paper(id, W, H, w, defs) {
+  defs.push(`<filter id="${id}pp" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">` +
+    `<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="7" result="n"/>` +
+    `<feDiffuseLighting in="n" surfaceScale="1.1" lighting-color="${w.paper}" result="lit"><feDistantLight azimuth="45" elevation="58"/></feDiffuseLighting>` +
+    `<feColorMatrix in="lit" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1"/></filter>`);
+  return `<rect width="${W}" height="${H}" filter="url(#${id}pp)" style="mix-blend-mode:multiply" opacity="${w.grain}"/>`;
 }
 
 // Props drawn on top of the generic scenes, taken from what the room description mentions.
@@ -442,6 +513,6 @@ function props(h, cat, kw) {
   function r0() { return R(0, 1); }
 }
 
-const api = { scene, classify, MOOD, CATS };
+const api = { scene, classify, MOOD, CATS, worldFor };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ZArt = api;
 })(typeof window !== 'undefined' ? window : this);

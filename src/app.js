@@ -93,7 +93,7 @@ function initStart() {
         const map = JSON.parse(LS.get('zp:map:' + info.id) || 'null');
         const cat = map && map.rooms[meta.room] && map.rooms[meta.room].cat;
         let rdesc = ''; try { rdesc = (JSON.parse(LS.get('zp:desc:' + info.id) || '{}') || {})[meta.room] || ''; } catch (e) {}
-        $('#resumePic').innerHTML = ZArt.scene(meta.room, rdesc, cat || null, null).svg;
+        $('#resumePic').innerHTML = ZArt.scene(meta.room, rdesc, cat || null, null, meta.region).svg;
         $('#resumeRoom').textContent = meta.room;
         const when = new Date(meta.time);
         const today = new Date().toDateString() === when.toDateString();
@@ -868,7 +868,7 @@ function showRoom(name, desc, dark) {
   let wn = 0; try { const R = words().rooms[name]; wn = R ? R.size : 0; } catch (e) {}
   // new words in the room's text can change what the picture may show
   const key = name + '|' + cat + '|' + (st ? st.sig : '') + '|' + (desc || '').length + '|' + wn;
-  const sc = ZArt.scene(name, desc, cat, st);
+  const sc = ZArt.scene(name, desc, cat, st, S.curRegion);
   S.lastTagKeys = [...new Set([...sc.svg.matchAll(/data-k="([^"]+)"/g)].map(m => m[1]))];
   const mood = ZMusic.moodFor(name, cat, S.curRegion);
   S.music.setMood(mood, dark ? 'dark' : name);

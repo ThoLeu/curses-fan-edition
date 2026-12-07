@@ -43,6 +43,8 @@ const EN = {
   // settings
   'Darstellung': 'Display', 'Schriftgröße': 'Font size', 'Zeilenbreite': 'Line width', 'schmal': 'narrow', 'mittel': 'medium', 'breit': 'wide', 'Farbschema': 'Colour scheme',
   'Dunkel (Pergament)': 'Dark (parchment)', 'Hell (Papier)': 'Light (paper)', 'Klassischer Modus': 'Classic mode', 'wie ein Terminal von 1993, ohne Bilder, Musik und Hilfen': 'like a 1993 terminal, without pictures, music or aids',
+  'Bildstil': 'Picture style', 'Aquarell mit Papier und Palette je Welt, oder die früheren flachen Bilder': 'watercolour on paper with a palette for each world, or the earlier flat pictures', 'Aquarell': 'Watercolour', 'Flach (früher)': 'Flat (earlier)',
+  'Musik': 'Music', 'neu: leiser und verschrobener im Haus, eigene Klangfarbe für Unreal City': 'new: quieter and quirkier in the house, a colour of its own for Unreal City', 'Neu': 'New', 'Früher': 'Earlier',
   'Terminalfarbe': 'Terminal colour', 'Bernstein': 'Amber', 'Grün': 'Green', 'Weiß': 'White', 'Eingabehilfen': 'Input aids', 'Wörter antippen': 'Tap words',
   'ein Klick auf ein Wort im Text schlägt Befehle vor': 'clicking a word in the text suggests commands', 'Bekannte Wege als Knöpfe': 'Known exits as buttons', 'Autovervollständigung': 'Autocomplete',
   'nur Wörter, die schon im Text vorkamen': 'only words that have already appeared', 'Punkteanzeige': 'Score pop-up', 'kurzes „+5“, wenn der Punktestand steigt': 'a brief “+5” when the score goes up',
@@ -127,7 +129,7 @@ const EN = {
   'Die Karte zeichnet sich, sobald du dich bewegst.': 'The map draws itself as you move.', 'Du trägst nichts bei dir.': 'You are carrying nothing.', 'geschlossen': 'closed', 'zuletzt gesehen': 'last seen',
   ' (zuletzt gesehen, als der Behälter offen war)': ' (last seen when the container was open)', 'Tab übernimmt': 'Tab accepts', 'Punkt': 'point', 'Punkte': 'points', 'Notizen zu anderen Räumen': 'Notes on other rooms',
   'Bekannte Wege:': 'Known exits:', 'nach': 'to', 'in Eingabe übernehmen': 'put in the input line', '↑ hoch': '↑ up', '↓ runter': '↓ down', 'rein': 'in', 'raus': 'out', 'O': 'E', 'NO': 'NE', 'SO': 'SE',
-  'Haus': 'House', 'Dunkel': 'Dark', 'Natur': 'Nature', 'Wasser': 'Water', 'Sakral': 'Sacred', 'Antike': 'Antiquity', 'Traum': 'Dream', 'Stadt': 'City', 'Dunkelheit': 'Darkness', '… stockfinster …': '… pitch dark …',
+  'Haus': 'House', 'Dunkel': 'Dark', 'Natur': 'Nature', 'Wasser': 'Water', 'Sakral': 'Sacred', 'Antike': 'Antiquity', 'Traum': 'Dream', 'Stadt': 'City', 'Nebelstadt': 'City in fog', 'Dunkelheit': 'Darkness', '… stockfinster …': '… pitch dark …',
   'Platz': 'Slot', '(alt)': '(old)', 'Spielstand „': 'Save “', '“': '”', 'Das Spiel hat das nicht verstanden.': 'The game did not understand that.'
 };
 let lang = 'de';

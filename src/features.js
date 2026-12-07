@@ -11,7 +11,7 @@ const LS = {
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const Z = () => window.__zp;
-const DEF = { sayBrackets: false, trCol: false, lang: 'de', smartParser: true, germanInput: true, wordClick: true, autocomplete: true, scoreToast: true, exits: true, sfx: true, sfxVol: .5, classic: false, classicColor: 'amber', fontSize: 17, width: 'mittel', theme: 'dark' };
+const DEF = { sayBrackets: false, trCol: false, lang: 'de', smartParser: true, germanInput: true, wordClick: true, autocomplete: true, scoreToast: true, exits: true, sfx: true, sfxVol: .5, classic: false, classicColor: 'amber', artStyle: 'wash', musicStyle: 'new', fontSize: 17, width: 'mittel', theme: 'dark' };
 let P = Object.assign({}, DEF, JSON.parse(LS.get('zp:prefs') || '{}'));
 const saveP = () => LS.set('zp:prefs', JSON.stringify(P));
 
@@ -28,6 +28,10 @@ function applyPrefs() {
   $('#exitBar').hidden = !P.exits || !!P.classic;
   const zp = Z(); if (zp && zp.S.music) { zp.S.music.setIntensity(.3); zp.S.music.sfxVol = P.sfx && !P.classic ? P.sfxVol : 0; zp.S.music.updateSfx && zp.S.music.updateSfx(); }
   if (P.classic && zp && zp.S.music.enabled) { $('#musicBtn').click(); }
+  // picture style and music: the watercolour hand and the newer music, or the earlier versions
+  const flat = P.artStyle === 'flat';
+  if ((window.ZArtWash === false) !== flat) { window.ZArtWash = !flat; if (zp && zp.refreshPicture) zp.refreshPicture(); }
+  if (zp && zp.S.music && zp.S.music.setClassic) zp.S.music.setClassic(P.musicStyle === 'classic');
   syncSettingsForm();
 }
 function syncSettingsForm() {

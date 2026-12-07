@@ -1,4 +1,4 @@
+26-12-07-1651	Gemeinsame Handschrift für Bilder und Musik
 26-11-28-1905	Ungesehene Beschreibungen geprüft: Patio, Lair-Musik
 26-11-14-1822	Funde der unabhängigen Prüfung behoben
 26-11-14-1808	Quellen im Repository, weniger Spieltext
-26-11-13-2115	Ebenen und Plätze in allen Bildern geprüft
