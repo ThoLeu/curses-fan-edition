@@ -30,6 +30,12 @@ const MOODS = {
   heaven:    { label: 'Himmel', root: 57, scale: LYD, beat: 2.0, pad: .05, padCut: 2200, drone: .02, voices: { choir: 1, celesta: .7, harp: .5 }, rate: .5 },
   dark:      { label: 'Dunkel', root: 40, scale: DOR, beat: 2.4, pad: .03, padCut: 500, drone: .05, voices: { bowl: 1, strings: .4 }, rate: .25 }
 };
+// the earlier music for the house, kept as a choice in the settings
+const CLASSIC = {
+  attic: { label: 'Dachboden', root: 50, scale: LYD, beat: 1.5, pad: .045, padCut: 1100, drone: .03, voices: { musicbox: 1, celesta: .6, bowl: .3 }, rate: .55, air: 'dust' },
+  home:  { label: 'Haus', root: 48, scale: ION, beat: 1.4, pad: .045, padCut: 1200, drone: .028, voices: { piano: 1, musicbox: .5, celesta: .4 }, rate: .5 },
+  cosy:  { label: 'Gemütlich', root: 53, scale: MIX, beat: 1.2, pad: .055, padCut: 1500, drone: .022, voices: { harp: 1, flute: .6, musicbox: .4 }, rate: .6 }
+};
 // moods for rooms, from what the game makes of each place
 const ROOMS = {
   'Potting Room': 'cosy', "Aunt Jemima's Lair": 'cosy', 'Airing Cupboard': 'cosy', 'Tiny Balcony': 'heights', 'Roof': 'heights', 'Chimney': 'cellar',
@@ -240,6 +246,12 @@ class Music {
     this.amb = a;
   }
   setVolume(v) { this.volume = v; if (this.ctx && this.enabled) this.master.gain.setTargetAtTime(v * (this.ducked ? .25 : 1), this.ctx.currentTime, .2); }
+  // classic: the earlier music (no worn music box, no fog city)
+  setClassic(on) {
+    on = !!on; if (on === !!this.classic) return;
+    this.classic = on;
+    if (this.ctx && this.enabled && this.moodName) this.startMood(this.moodName, this.moodSeed);
+  }
   setMood(name, seed) {
     if (!MOODS[name]) name = 'home';
     seed = seed || name;
@@ -262,7 +274,8 @@ class Music {
     if (/\*\*\* You have won/.test(text)) { this.tension = 0; this.spark = 1; this.flourish(t + .2, 'win'); }
   }
   variant(name, seed) {
-    const base = MOODS[name] || MOODS.home;
+    if (this.classic && name === 'unreal') name = 'city';
+    const base = (this.classic && CLASSIC[name]) || MOODS[name] || MOODS.home;
     let h = 2166136261; for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
     const rnd = () => { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; };
     const voices = {}; for (const k in base.voices) voices[k] = base.voices[k] * (.6 + rnd() * .8);

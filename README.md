@@ -12,13 +12,13 @@ Du brauchst deine eigene Spieldatei `curses.z5`. Sie ist nicht in diesem Reposit
 
 ## Aktuelle Version
 
-26-11-28-1905 – Ungesehene Beschreibungen geprüft: Patio, Lair-Musik
+26-12-07-1651 – Gemeinsame Handschrift für Bilder und Musik
 
 ## Ältere Versionen
 
+- [26-11-28-1905](archiv/26-11-28-1905.html) – Ungesehene Beschreibungen geprüft: Patio, Lair-Musik
 - [26-11-14-1822](archiv/26-11-14-1822.html) – Funde der unabhängigen Prüfung behoben
 - [26-11-14-1808](archiv/26-11-14-1808.html) – Quellen im Repository, weniger Spieltext
-- [26-11-13-2115](archiv/26-11-13-2115.html) – Ebenen und Plätze in allen Bildern geprüft
 
 <!-- verlauf -->
 ## Entwicklungsverlauf
@@ -279,6 +279,12 @@ Ein eigener Agent ohne Kenntnis des bisherigen Verlaufs hat die Quellen geprüft
 - Die meisten waren schon richtig: Streichholzheftchen auf der dunklen Treppe, rußiger Stock im Kamin, Bohnenranke (normal und riesig), Apollonius im Büro des Bibliothekars, Stadion, Brunnen, Kirche und Kreuzgang, Ares-Statue, Liege in der Geisterwelt, dazu die Fälle aus Abschnitt 32. Die Dialogzeilen von Engel und Dämon verändern kein Bild.
 - Neu: Im Patio des Labyrinths verschwindet der Durchgang, wenn der Text sagt, man sei auf allen Seiten von Hecke umgeben.
 - Neu: Spielt das Radio im Wäscheschrank, wehen in Aunt Jemima's Lair Noten von vorn ins Bild. Der Wäscheschrank liegt im Süden, hinter dem Betrachter.
+
+### 46. Eine gemeinsame Handschrift für Bilder und Musik (7. Dezember 2026)
+- Die Bilder sind nicht neu gezeichnet. Über jede Zeichnung legt sich eine gemeinsame Aquarell-Handschrift: leicht zittrige Konturen, Farbe, die sich an den Rändern sammelt, ungleichmäßige Lavierung und Papierstruktur.
+- Jede Welt hat ihre Palette. Haus und Garten sind gedeckt in Sepia, Ocker, Flaschengrün und Altrosa. Unreal City liegt in braunem Nebel mit schieferblauen Häusern, die Antike ist warm in Terrakotta und Marmor, Ägypten sandgolden, das Meer blaugrün, die Druiden moosig, die Höhlen kühl grau und die Visionen violett und rosig. So spürt man den Ortswechsel.
+- Die Musik im Haus ist leiser, in Moll und etwas verschroben: Die Spieluhr leiert ein wenig und rutscht manchmal einen Halbton ab, ein trockenes Fagott brummelt dazwischen. Unreal City hat die eigene Stimmung „Nebelstadt“ mit einem verstimmten Klavier in der Ferne, einer schlagenden Uhr und tiefem Stadtrauschen.
+- In den Einstellungen lassen sich unter „Bildstil“ die früheren flachen Bilder und unter „Musik“ die frühere Musik wählen.
 
 ### Offen
 - Einzelne aus der Beschreibung zusammengesetzte Räume bei Bedarf von Hand nachzeichnen.

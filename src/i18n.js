@@ -43,6 +43,8 @@ const EN = {
   // settings
   'Darstellung': 'Display', 'Schriftgröße': 'Font size', 'Zeilenbreite': 'Line width', 'schmal': 'narrow', 'mittel': 'medium', 'breit': 'wide', 'Farbschema': 'Colour scheme',
   'Dunkel (Pergament)': 'Dark (parchment)', 'Hell (Papier)': 'Light (paper)', 'Klassischer Modus': 'Classic mode', 'wie ein Terminal von 1993, ohne Bilder, Musik und Hilfen': 'like a 1993 terminal, without pictures, music or aids',
+  'Bildstil': 'Picture style', 'Aquarell mit Papier und Palette je Welt, oder die früheren flachen Bilder': 'watercolour on paper with a palette for each world, or the earlier flat pictures', 'Aquarell': 'Watercolour', 'Flach (früher)': 'Flat (earlier)',
+  'Musik': 'Music', 'neu: leiser und verschrobener im Haus, eigene Klangfarbe für Unreal City': 'new: quieter and quirkier in the house, a colour of its own for Unreal City', 'Neu': 'New', 'Früher': 'Earlier',
   'Terminalfarbe': 'Terminal colour', 'Bernstein': 'Amber', 'Grün': 'Green', 'Weiß': 'White', 'Eingabehilfen': 'Input aids', 'Wörter antippen': 'Tap words',
   'ein Klick auf ein Wort im Text schlägt Befehle vor': 'clicking a word in the text suggests commands', 'Bekannte Wege als Knöpfe': 'Known exits as buttons', 'Autovervollständigung': 'Autocomplete',
   'nur Wörter, die schon im Text vorkamen': 'only words that have already appeared', 'Punkteanzeige': 'Score pop-up', 'kurzes „+5“, wenn der Punktestand steigt': 'a brief “+5” when the score goes up',
